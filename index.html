@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatador de Texto Para DTunnel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+:root{--font-primary:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--gradient-bg:linear-gradient(135deg,#191820 0%,#141525 100%);--gradient-primary:linear-gradient(135deg,#667eea 0%,#764ba2 100%);--gradient-secondary:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);--gradient-success:linear-gradient(135deg,#10b981 0%,#059669 100%);--text-primary:#f5f7ff;--text-secondary:#aab4e5;--text-muted:rgba(255,255,255,.55);--card-bg:rgba(255,255,255,.03);--card-border:rgba(255,255,255,.1);--panel-bg:rgba(10,14,33,.72);--panel-border:rgba(136,154,255,.3);--input-font-size:14px;--input-line-height:1.6;--preview-font-size:16px;--preview-line-height:1.98}
+*{margin:0;padding:0;box-sizing:border-box}
+@keyframes gradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+body{font-family:var(--font-primary);background:var(--gradient-bg);background-size:400% 400%;animation:gradient 15s ease infinite;min-height:100vh;padding:40px 20px;color:var(--text-primary);transition:background .4s ease}
+.header{text-align:center;margin-bottom:50px;animation:fadeIn .8s ease-out}
+.header h1{font-size:42px;font-weight:700;margin-bottom:12px;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pulse 3s ease-in-out infinite;display:inline-flex;align-items:center;gap:10px}
+.header p{font-size:16px;color:var(--text-secondary)}
+.main-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;animation:slideIn .8s ease-out}
+.section{background:var(--card-bg);border:1px solid var(--card-border);border-radius:20px;padding:35px;backdrop-filter:blur(10px);transition:transform .3s ease,box-shadow .3s ease}
+.section:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(102,126,234,.2)}
+.section-title{font-size:22px;font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:12px;color:var(--text-primary)}
+.section-title i{color:#889bff;font-size:24px}
+.instruction-box{background:rgba(136,154,255,.12);border:1px solid rgba(136,154,255,.35);border-radius:14px;padding:22px;margin-bottom:28px;font-size:15px;line-height:1.95;transition:background .3s ease,border .3s ease}
+.instruction-box:hover{background:rgba(136,154,255,.18);border-color:rgba(136,154,255,.52)}
+.instruction-box strong{color:#c3d0ff;font-size:16px;display:block;margin-bottom:16px}
+.instruction-list{display:grid;gap:14px}
+.instruction-item{display:grid;grid-template-columns:28px 1fr;align-items:start;gap:14px;color:var(--text-primary)}
+.instruction-item i{color:#d0d8ff;font-size:16px;margin-top:2px}
+.instruction-item span{color:var(--text-primary)}
+.instruction-item code{background:rgba(12,16,35,.52);padding:4px 9px;border-radius:6px;font-family:'Courier New',monospace;color:#d9e2ff;font-size:13px;letter-spacing:.01em}
+.info-box{background:rgba(255,193,7,.16);border:1px solid rgba(255,193,7,.42);border-radius:14px;padding:20px;margin-bottom:26px;font-size:14px;color:#ffe08c;display:grid;grid-template-columns:30px 1fr;gap:16px;align-items:start}
+.info-box i{margin-top:2px;font-size:17px;color:#ffdd6d}
+.editor-toolbar{display:flex;justify-content:flex-end;margin-bottom:18px}
+.font-select{display:flex;align-items:center;gap:12px;background:rgba(12,16,35,.54);border:1px solid rgba(136,154,255,.35);border-radius:10px;padding:10px 16px;color:var(--text-secondary);font-size:14px}
+.font-select i{color:#c3d0ff}
+.font-select span{font-weight:600}
+.font-select select{background:transparent;border:none;color:var(--text-primary);font-size:14px;font-weight:600;font-family:var(--font-primary);appearance:none;padding-right:12px;cursor:pointer}
+.font-select select:focus{outline:none}
+textarea{width:100%;min-height:280px;padding:18px;border:1px solid rgba(126,148,255,.24);border-radius:14px;font-size:var(--input-font-size);line-height:var(--input-line-height);font-family:'Courier New',monospace;resize:vertical;transition:border .3s ease,box-shadow .3s ease;background:rgba(6,9,22,.55);color:var(--text-primary)}
+textarea:focus{outline:none;border-color:#889bff;box-shadow:0 0 0 3px rgba(136,154,255,.24)}
+textarea::placeholder{color:rgba(255,255,255,.3)}
+.preview{background:rgba(6,9,22,.55);border:1px solid rgba(126,148,255,.3);border-radius:14px;padding:30px;min-height:310px;font-size:var(--preview-font-size);line-height:var(--preview-line-height);overflow-wrap:break-word;color:var(--text-primary);letter-spacing:.01em;transition:border .3s ease,box-shadow .3s ease}
+.preview-empty{color:rgba(255,255,255,.35);font-style:italic}
+.button-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.toggle-btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;background:var(--gradient-primary);color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+.toggle-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(102,126,234,.4)}
+.toggle-btn.is-active{box-shadow:0 10px 24px rgba(102,126,234,.55);transform:translateY(-3px)}
+.history-btn{background:var(--gradient-secondary)}
+.color-palette,.history-panel{display:none;background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:16px;padding:24px;margin-bottom:24px;max-height:360px;overflow-y:auto;animation:fadeIn .4s ease-out}
+.color-palette.active,.history-panel.active{display:block}
+.color-palette-title,.history-title{font-size:14px;font-weight:600;margin-bottom:15px;color:var(--text-secondary)}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.color-item{background:rgba(20,24,50,.65);border:1px solid rgba(137,155,255,.32);border-radius:12px;padding:14px;cursor:pointer;transition:transform .28s ease,background .28s ease,border .28s ease;display:flex;align-items:center;gap:14px;position:relative}
+.color-item:hover{background:rgba(34,41,78,.78);border-color:rgba(170,186,255,.5);transform:translateY(-2px)}
+.color-box{width:36px;height:36px;border-radius:8px;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.color-info{flex:1;min-width:0}
+.color-name{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:4px}
+.color-code{font-size:12px;color:var(--text-secondary);font-family:'Courier New',monospace}
+.color-toast{position:absolute;top:8px;right:12px;background:rgba(16,185,129,.9);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;opacity:0;transform:translateY(-6px);transition:opacity .24s ease,transform .24s ease;pointer-events:none}
+.color-toast.is-visible{opacity:1;transform:translateY(0)}
+.history-item{background:rgba(21,26,52,.72);border:1px solid rgba(140,157,255,.32);border-radius:12px;padding:20px;margin-bottom:16px;cursor:pointer;transition:transform .28s ease,background .28s ease,border .28s ease;position:relative}
+.history-item:hover{background:rgba(37,45,86,.82);border-color:rgba(170,183,255,.52);transform:translateY(-2px)}
+.history-item.is-active{border-color:#9eaefe;box-shadow:0 8px 22px rgba(136,154,255,.35)}
+.history-item-date{font-size:12px;color:rgba(205,214,255,.7);margin-bottom:10px}
+.history-item-text{font-size:14px;color:var(--text-primary);line-height:1.65;max-height:66px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;line-clamp:3;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.history-delete{position:absolute;top:12px;right:12px;background:rgba(255,90,90,.24);border:none;color:#ff7070;width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease,transform .3s ease}
+.history-item:hover .history-delete{opacity:1;transform:translateY(-1px)}
+.history-delete:hover{background:rgba(255,90,90,.4)}
+.history-empty{text-align:center;color:rgba(255,255,255,.55);padding:42px;font-style:italic;font-size:14px}
+.btn{background:var(--gradient-primary);color:#fff;border:none;padding:16px 32px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(102,126,234,.4)}
+.btn:active{transform:translateY(0)}
+.notification{position:fixed;top:28px;right:28px;background:var(--gradient-success);color:#fff;padding:18px 28px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(-20px);transition:all .35s ease;pointer-events:none;font-weight:600;z-index:1000;display:flex;align-items:center;gap:10px}
+.notification.show{opacity:1;transform:translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(9,11,25,.68);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:1200;padding:20px}
+.modal.active{opacity:1;pointer-events:auto}
+.modal__panel{background:rgba(12,15,32,.95);border:1px solid rgba(136,154,255,.35);border-radius:16px;max-width:640px;width:100%;padding:28px;display:flex;flex-direction:column;gap:20px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.modal__header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.modal__title{font-size:18px;font-weight:600;color:var(--text-primary)}
+.modal__close{background:rgba(255,255,255,.08);border:none;color:var(--text-primary);width:36px;height:36px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease}
+.modal__close:hover{background:rgba(255,255,255,.14)}
+.modal__body{display:flex;flex-direction:column;gap:16px}
+.modal__code{background:rgba(5,7,18,.95);border:1px solid rgba(136,154,255,.25);border-radius:12px;padding:16px;max-height:320px;overflow:auto;font-family:'Courier New',monospace;font-size:13px;color:#cdd6ff;line-height:1.6;white-space:pre-wrap}
+.modal__action{align-self:flex-end;background:var(--gradient-primary);color:#fff;border:none;padding:10px 22px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.modal__action:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(102,126,234,.4)}
+.footer{text-align:center;margin-top:50px;padding:30px;color:var(--text-secondary);font-size:14px;border-top:1px solid rgba(255,255,255,.1);animation:fadeIn 1s ease-out}
+.footer-logo{font-size:20px;font-weight:700;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.footer-link{color:#889bff;text-decoration:none;transition:color .3s ease}
+.footer-link:hover{color:#b1c0ff}
+body.modal-open{overflow:hidden}
+@media (max-width:1024px){.main-grid{grid-template-columns:1fr;gap:25px}body{padding:30px 15px}}
+@media (max-width:640px){body{padding:20px 12px}.header{margin-bottom:30px}.header h1{font-size:28px}.header p{font-size:14px}.section{padding:22px}.instruction-box{padding:18px}.editor-toolbar{justify-content:center}.button-group{grid-template-columns:1fr}.color-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.preview{min-height:240px;padding:24px}.history-item{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-sparkles"></i> Formatador de Texto Para DTunnel</h1>
+        <p>Transforme texto simples em HTML formatado e estilizado</p>
+    </div>
+
+    <div class="main-grid">
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-code"></i>
+                <span>Editor</span>
+            </div>
+            <div class="editor-toolbar">
+                <div class="font-select">
+                    <i class="fas fa-text-height"></i>
+                    <span>Tamanho da Prévia</span>
+                    <select id="previewSize" aria-label="Tamanho da prévia">
+                        <option value="small">Pequeno</option>
+                        <option value="medium" selected>Médio</option>
+                        <option value="large">Grande</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="instruction-box">
+                <strong>Como Usar:</strong>
+                <div class="instruction-list">
+                <div class="instruction-item">
+                        <i class="fas fa-highlighter"></i>
+                        <span><code>#COR; seu texto #</code> deixa o trecho colorido e em negrito.</span>
+                </div>
+                <div class="instruction-item">
+                        <i class="fas fa-hashtag"></i>
+                        <span>Use hex: <code>#00ffcc; texto #</code> ou RGB simplificado.</span>
+                </div>
+                <div class="instruction-item">
+                        <i class="fas fa-language"></i>
+                        <span>Funciona com nomes em inglês: <code>#red; texto #</code>.</span>
+                </div>
+                <div class="instruction-item">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>Também aceita nomes em português: <code>#roxo; texto #</code>.</span>
+                </div>
+                <div class="instruction-item">
+                        <i class="fas fa-link"></i>
+                        <span><code>#url https://site.com texto do link</code> gera um link clicável.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Por que usar '#' no final?</strong><br>
+                    O '#' final marca onde a formatação termina, permitindo continuar o texto normal logo após. Exemplo: <code>#red; atenção #</code> aqui o texto volta ao normal.
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="toggle-btn color-palette-btn" id="togglePalette">
+                    <i class="fas fa-palette"></i>
+                    Paleta de Cores
+                </button>
+                <button class="toggle-btn history-btn" id="toggleHistory">
+                    <i class="fas fa-history"></i>
+                    Histórico
+                </button>
+            </div>
+
+            <div class="color-palette" id="colorPalette">
+                <div class="color-palette-title">Clique para copiar o código da cor</div>
+                <div class="color-grid" id="colorGrid"></div>
+            </div>
+
+            <div class="history-panel" id="historyPanel">
+                <div class="history-title">Clique para carregar um texto salvo</div>
+                <div id="historyList"></div>
+            </div>
+
+            <textarea id="input" placeholder="Digite aqui...
+
+Exemplo:
+#00ffcc; Base Atualizada! #
+
+Foram feitas diversas #00ffcc; correções # e #red; melhorias #.
+Antes de atualizar, #ffcc00; desinstale a versão atual #.
+
+#url https://exemplo.com clique aqui para baixar"></textarea>
+
+            <button class="btn" id="saveBtn">
+                <i class="fas fa-save"></i>
+                Salvar no Histórico
+            </button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-eye"></i>
+                <span>Preview</span>
+            </div>
+
+            <div class="preview" id="preview">
+                <span class="preview-empty">Seu texto formatado aparecerá aqui...</span>
+            </div>
+
+            <button class="btn" id="copyBtn">
+                <i class="fas fa-copy"></i>
+                Copiar HTML
+            </button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-logo">MISTERVPN</div>
+        <div class="footer-copyright">
+            © 2025 MISTERVPN. Todos os direitos reservados.
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Copiado com sucesso!</span>
+    </div>
+
+    <div class="modal" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
+        <div class="modal__panel">
+            <div class="modal__header">
+                <div class="modal__title" id="codeModalTitle">HTML Copiado</div>
+                <button class="modal__close" id="closeModal" aria-label="Fechar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div class="modal__code" id="modalCode"></div>
+                <button class="modal__action" id="modalCopy">
+                    <i class="fas fa-copy"></i>
+                    Copiar Novamente
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+            const input = document.getElementById('input');
+            const preview = document.getElementById('preview');
+            const copyBtn = document.getElementById('copyBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            const togglePalette = document.getElementById('togglePalette');
+            const toggleHistory = document.getElementById('toggleHistory');
+            const colorPalette = document.getElementById('colorPalette');
+            const historyPanel = document.getElementById('historyPanel');
+            const colorGrid = document.getElementById('colorGrid');
+            const historyList = document.getElementById('historyList');
+            const previewSizeSelect = document.getElementById('previewSize');
+            const codeModal = document.getElementById('codeModal');
+            const modalCode = document.getElementById('modalCode');
+            const modalCopy = document.getElementById('modalCopy');
+            const closeModal = document.getElementById('closeModal');
+            const colors = {vermelho:'#ff0000',red:'#ff0000',rojo:'#ff0000',rouge:'#ff0000',azul:'#0000ff',blue:'#0000ff',bleu:'#0000ff',verde:'#00ff00',green:'#00ff00',vert:'#00ff00',amarelo:'#ffff00',yellow:'#ffff00',jaune:'#ffff00',roxo:'#9b59b6',purple:'#9b59b6',violet:'#9b59b6',rosa:'#ff69b4',pink:'#ff69b4',rose:'#ff69b4',laranja:'#ff8c00',orange:'#ff8c00',marrom:'#8b4513',brown:'#8b4513',brun:'#8b4513',preto:'#000000',black:'#000000',noir:'#000000',branco:'#ffffff',white:'#ffffff',blanc:'#ffffff',cinza:'#808080',gray:'#808080',grey:'#808080',gris:'#808080',ciano:'#00ffcc',cyan:'#00ffcc',magenta:'#ff00ff',fuchsia:'#ff00ff',dourado:'#ffd700',gold:'#ffd700',or:'#ffd700',prata:'#c0c0c0',silver:'#c0c0c0',argent:'#c0c0c0',turquesa:'#40e0d0',turquoise:'#40e0d0',coral:'#ff7f50',salmond:'#fa8072',salmon:'#fa8072',indigo:'#4b0082','índigo':'#4b0082',limao:'#32cd32',lime:'#32cd32',aqua:'#00ffff',agua:'#00ffff',navy:'#000080',marinho:'#000080',teal:'#008080',verde_azulado:'#008080',oliva:'#808000',olive:'#808000',carmesim:'#dc143c',crimson:'#dc143c',esmeralda:'#50c878',emerald:'#50c878',safira:'#0f52ba',sapphire:'#0f52ba',rubi:'#e0115f',ruby:'#e0115f',ametista:'#9966cc',amethyst:'#9966cc',topazio:'#ffc87c',topaz:'#ffc87c'};
+            const colorPaletteData = [{name:'Vermelho',hex:'#ff0000'},{name:'Vermelho Escuro',hex:'#8b0000'},{name:'Carmesim',hex:'#dc143c'},{name:'Rosa',hex:'#ff69b4'},{name:'Rosa Choque',hex:'#ff1493'},{name:'Laranja',hex:'#ff8c00'},{name:'Coral',hex:'#ff7f50'},{name:'Salmão',hex:'#fa8072'},{name:'Amarelo',hex:'#ffff00'},{name:'Dourado',hex:'#ffd700'},{name:'Topázio',hex:'#ffc87c'},{name:'Verde',hex:'#00ff00'},{name:'Verde Limão',hex:'#32cd32'},{name:'Verde Floresta',hex:'#228b22'},{name:'Esmeralda',hex:'#50c878'},{name:'Turquesa',hex:'#40e0d0'},{name:'Ciano',hex:'#00ffcc'},{name:'Água',hex:'#00ffff'},{name:'Azul',hex:'#0000ff'},{name:'Azul Celeste',hex:'#87ceeb'},{name:'Azul Marinho',hex:'#000080'},{name:'Safira',hex:'#0f52ba'},{name:'Índigo',hex:'#4b0082'},{name:'Roxo',hex:'#9b59b6'},{name:'Ametista',hex:'#9966cc'},{name:'Magenta',hex:'#ff00ff'},{name:'Violeta',hex:'#8a2be2'},{name:'Lavanda',hex:'#e6e6fa'},{name:'Marrom',hex:'#8b4513'},{name:'Chocolate',hex:'#d2691e'},{name:'Bege',hex:'#f5f5dc'},{name:'Cinza',hex:'#808080'},{name:'Cinza Escuro',hex:'#404040'},{name:'Prata',hex:'#c0c0c0'},{name:'Branco',hex:'#ffffff'},{name:'Preto',hex:'#000000'}];
+            let lastHistoryActive=null;
+            colorPaletteData.forEach((color)=>{const item=document.createElement('div');item.className='color-item';item.innerHTML=`<div class="color-box" style="background:${color.hex};"></div><div class="color-info"><div class="color-name">${color.name}</div><div class="color-code">${color.hex}</div></div><div class="color-toast">Copiado!</div>`;item.addEventListener('click',()=>{navigator.clipboard.writeText(color.hex).then(()=>{showNotification(`${color.hex} copiado!`);showMiniToast(item);});});colorGrid.appendChild(item);});
+            togglePalette.addEventListener('click',()=>{const isActive=colorPalette.classList.toggle('active');togglePalette.classList.toggle('is-active',isActive);togglePalette.innerHTML=isActive?'<i class="fas fa-times"></i> Fechar Paleta':'<i class="fas fa-palette"></i> Paleta de Cores';if(isActive){historyPanel.classList.remove('active');toggleHistory.classList.remove('is-active');toggleHistory.innerHTML='<i class="fas fa-history"></i> Histórico';}});
+            toggleHistory.addEventListener('click',()=>{const isActive=historyPanel.classList.toggle('active');toggleHistory.classList.toggle('is-active',isActive);toggleHistory.innerHTML=isActive?'<i class="fas fa-times"></i> Fechar Histórico':'<i class="fas fa-history"></i> Histórico';if(isActive){colorPalette.classList.remove('active');togglePalette.classList.remove('is-active');togglePalette.innerHTML='<i class="fas fa-palette"></i> Paleta de Cores';loadHistory();}});
+            previewSizeSelect.addEventListener('change',(event)=>{const value=event.target.value;setPreviewSize(value);localStorage.setItem('previewSize',value);});
+            input.addEventListener('input',updatePreview);
+            saveBtn.addEventListener('click',()=>{const text=input.value.trim();if(!text){showNotification('Digite algo primeiro!');return;}const history=getHistory();const newItem={id:Date.now(),text,date:new Date().toLocaleString('pt-BR')};history.unshift(newItem);if(history.length>20){history.pop();}setHistory(history);lastHistoryActive=newItem.id;loadHistory();showNotification('Texto salvo no histórico!');});
+            copyBtn.addEventListener('click',()=>{const htmlContent=preview.innerHTML;if(htmlContent.includes('preview-empty')){showNotification('Digite algo primeiro!');return;}copyToClipboard(htmlContent);showNotification('HTML copiado com sucesso!');openModal(htmlContent);});
+            modalCopy.addEventListener('click',()=>{const htmlContent=modalCode.textContent;copyToClipboard(htmlContent);showNotification('HTML copiado novamente!');});
+            closeModal.addEventListener('click',closeModalAndReset);
+            codeModal.addEventListener('click',(event)=>{if(event.target===codeModal){closeModalAndReset();}});
+            document.addEventListener('keydown',(event)=>{if(event.key==='Escape'&&codeModal.classList.contains('active')){closeModalAndReset();}});
+            function setPreviewSize(size){const config={small:{font:14,line:1.75},medium:{font:16,line:1.98},large:{font:18,line:2.15}};const selected=config[size]||config.medium;preview.style.setProperty('--preview-font-size',`${selected.font}px`);preview.style.setProperty('--preview-line-height',selected.line);}
+            function updatePreview(){let text=input.value;if(!text.trim()){preview.innerHTML='<span class="preview-empty">Seu texto formatado aparecerá aqui...</span>';return;}text=text.replace(/#([a-zA-Z0-9áéíóúãõâêôçàü_]+);([^#]+)#/gi,(match,color,content)=>{let hexColor=color;if(!/^[0-9a-fA-F]{6}$/.test(color)){const colorLower=color.toLowerCase();hexColor=colors[colorLower]||'#ffffff';}else{hexColor='#'+color;}return `<b><span style="color:${hexColor};">${content.trim()}</span></b>`;});text=text.replace(/#url\s+(https?:\/\/[\S]+?)\s+(.+?)(?=\n|$)/g,(match,url,linkText)=>`<a href="${url}" style="color:#00ffcc;">${linkText.trim()}</a>`);text=text.replace(/\n/g,'<br>');preview.innerHTML=text;}
+            function getHistory(){return JSON.parse(localStorage.getItem('textHistory')||'[]');}
+            function setHistory(history){localStorage.setItem('textHistory',JSON.stringify(history));}
+            function loadHistory(){const history=getHistory();if(history.length===0){historyList.innerHTML='<div class="history-empty">Nenhum texto salvo ainda</div>';return;}historyList.innerHTML='';history.forEach((item)=>{const historyItem=document.createElement('div');historyItem.className='history-item';if(lastHistoryActive===item.id){historyItem.classList.add('is-active');}historyItem.innerHTML=`<div class="history-item-date">${item.date}</div><div class="history-item-text">${item.text}</div><button class="history-delete" data-id="${item.id}"><i class="fas fa-trash"></i></button>`;historyItem.addEventListener('click',(event)=>{if(event.target.closest('.history-delete')){return;}input.value=item.text;updatePreview();showNotification('Texto carregado!');historyPanel.classList.remove('active');toggleHistory.classList.remove('is-active');toggleHistory.innerHTML='<i class="fas fa-history"></i> Histórico';lastHistoryActive=item.id;highlightHistoryItem(historyItem);});const deleteBtn=historyItem.querySelector('.history-delete');deleteBtn.addEventListener('click',(event)=>{event.stopPropagation();deleteHistoryItem(item.id);});historyList.appendChild(historyItem);});}
+            function highlightHistoryItem(element){const items=historyList.querySelectorAll('.history-item');items.forEach((item)=>item.classList.remove('is-active'));element.classList.add('is-active');}
+            function deleteHistoryItem(id){const history=getHistory().filter((item)=>item.id!==id);setHistory(history);if(lastHistoryActive===id){lastHistoryActive=null;}loadHistory();showNotification('Item removido!');}
+            function copyToClipboard(text){const tempTextarea=document.createElement('textarea');tempTextarea.value=text;tempTextarea.setAttribute('readonly','');tempTextarea.style.position='fixed';tempTextarea.style.opacity='0';document.body.appendChild(tempTextarea);tempTextarea.select();document.execCommand('copy');document.body.removeChild(tempTextarea);}
+            function openModal(content){modalCode.textContent=content;codeModal.classList.add('active');document.body.classList.add('modal-open');}
+            function closeModalAndReset(){codeModal.classList.remove('active');document.body.classList.remove('modal-open');}
+            function showNotification(message){notificationText.textContent=message;notification.classList.add('show');clearTimeout(showNotification.timeoutId);showNotification.timeoutId=setTimeout(()=>{notification.classList.remove('show');},3000);}
+            function showMiniToast(item){const toast=item.querySelector('.color-toast');toast.classList.add('is-visible');clearTimeout(showMiniToast.timeoutMap?.get(toast));const timeout=setTimeout(()=>toast.classList.remove('is-visible'),1500);if(!showMiniToast.timeoutMap){showMiniToast.timeoutMap=new Map;}showMiniToast.timeoutMap.set(toast,timeout);}
+            (function initialize(){const savedSize=localStorage.getItem('previewSize')||'medium';previewSizeSelect.value=savedSize;setPreviewSize(savedSize);updatePreview();})();
+        })();
+    </script>
+</body>
+</html>
